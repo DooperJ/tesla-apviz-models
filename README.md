@@ -1,9 +1,9 @@
-# Tesla Model 3（Intel Atom 车机）AP 可视化自车模型：2026 F1（RB22 / SF-26）
+# Tesla 车机 AP 可视化自车模型
 
 > [!IMPORTANT]
 > **仅适用于 Intel Atom（MCU2）车机的 Tesla Model 3**（不适用于 AMD Ryzen / MCU3 车机及其他车型）。
 
-将 Tesla Model 3（Intel Atom 车机）Autopilot 可视化界面中的自车模型替换为 1:1 比例的 2026 规则 F1 赛车。目前有两款，**同一时间只能使用其中一款**：
+将 Tesla Model 3（Intel Atom 车机）Autopilot 可视化界面中的自车模型替换为其他车辆。目前有两款 1:1 比例的 2026 规则 F1 赛车，**同一时间只能使用其中一款**：
 
 | 编号 | 模型 | 版本 | 车手 |
 | --- | --- | --- | --- |
