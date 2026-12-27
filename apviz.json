@@ -4,10 +4,10 @@
   {
    "id": "rb22",
    "name": "F1 RB22",
-   "version": "1.1",
+   "version": "1.2",
    "author": "DooperJ",
-   "description": "1:1 比例的 2026 规则 F1 赛车。灯光、转向和刹车与实车同步；开门时车轮向外拔出，开前后备箱时前后翼会动作，充电时显示充电线。",
-   "changes": "改为真车大小；修复行车时影子与车轮错位；开门时轮下阴影跟随车轮。",
+   "description": "1:1 比例的 2026 红牛 RB22（维斯塔潘 #3）。灯光、转向和刹车与实车同步；开门时车轮向外拔出，开前后备箱时前后翼会动作，充电时显示充电线。",
+   "changes": "按实车重做光环和座舱边沿；尾翼改为中央立柱结构，开后备箱时翼片翻到端板上方；补充涂装与车身细节。",
    "requires": {
     "cars": [
      "MODEL_3"
@@ -28,22 +28,22 @@
     {
      "path": ".import/F1_Ground_AO.png-6fb2c8d16dc96ea0df8203fe3025da82.s3tc.stex",
      "size": 699108,
-     "sha256": "2b7164186bafe462410d5a5247c34cf152edfa99d2ce1093031c22af0c4051cb"
+     "sha256": "1e7a3efbb6fb1073b53d8f01578ce375fa7cbf9c7eff7707ec25cd68c5e153a5"
     },
     {
      "path": ".import/F1_Livery_BC.png-80eac27056caef97570f47498dcc5f30.s3tc.stex",
      "size": 11184844,
-     "sha256": "eb0b6b51dec93865a10d60329e3ae79e22c0db31ffdb67d25f945e5863bbb697"
+     "sha256": "266d664ae8db88c5025e07168772e948b9af8f95c9d68aee2568881aaf9b028a"
     },
     {
      "path": ".import/F1_Livery_MRA.png-f8ff803652c06eff4e9c97e127c554d2.stex",
-     "size": 5738,
-     "sha256": "cc104bb179d72e375e49367971c6199c8341d4290877ea223eefbf9624599d85"
+     "size": 5870,
+     "sha256": "cd5b517bcfdfcb713e1d8840ce813b26edb72d22c87f21bc89d689f56e923a99"
     },
     {
      "path": ".import/F1_WheelShadow.png-a83304cb310d921083cf56fe7a7e7a9e.s3tc.stex",
      "size": 174820,
-     "sha256": "b5214c0762bbce3b87e3f2947ee724a848902c39f3adeb162b7b9a02ab66f030"
+     "sha256": "b7e324ba08834bb16f9ceabb1c687e2b85a966a9ecd986dfbcfa3f545bc39abe"
     },
     {
      "path": ".import/F1_Wheel_BC.png-533dd5ce850138076d7d44cefdf5ec34.s3tc.stex",
@@ -52,8 +52,8 @@
     },
     {
      "path": "Ego/3/Model_3.tscn",
-     "size": 49177,
-     "sha256": "304f7c360ffea11635f65b32c0c3797902f355e1a21a125051ca4479449109c0"
+     "size": 48803,
+     "sha256": "9904b6e623494a929371ce27a762ee5558a2ecd8a57bea04fed2be6573c2d2ea"
     },
     {
      "path": "Ego/F1/F1_Brakes_F.tscn",
@@ -107,8 +107,8 @@
     },
     {
      "path": "Ego/F1/F1_Wheel.gd",
-     "size": 339,
-     "sha256": "83569d1bf5a249396534b7d335b51f6d08cba9b00fc4d1f64aa0336302443caa"
+     "size": 320,
+     "sha256": "412ebe34f1374e6841cbe3e31b633e98bb94d3c7f38ad964bc2f738c66134065"
     },
     {
      "path": "Ego/F1/F1_Wheels.material",
@@ -122,8 +122,8 @@
     },
     {
      "path": "Ego/F1/Meshes/F1_Body.mesh",
-     "size": 1262900,
-     "sha256": "42a7df21a046e7e33cd98b5705095c8095f360ed644addc1799f516ff8eaa9a6"
+     "size": 1400128,
+     "sha256": "93a14e785c22b9c8e3c6849db72f0a41b17ee5c8b6b6ddc19a4379c10b0dfa4a"
     },
     {
      "path": "Ego/F1/Meshes/F1_BrakeF.mesh",
@@ -177,8 +177,8 @@
     },
     {
      "path": "Ego/F1/Meshes/F1_FlapR.mesh",
-     "size": 46065,
-     "sha256": "9480997ccf06c7937e0fd29910c3b5766d10def0b5fe1191c77fdc1e57687fb8"
+     "size": 65201,
+     "sha256": "cd7bba7c5fdcbde0fd0cd3585a55e92e6e267b8293e60fafecc66fc3010886e6"
     },
     {
      "path": "Ego/F1/Meshes/F1_Fog_front.mesh",
@@ -300,225 +300,225 @@
     "spin": [
      {
       "path": "models/rb22/preview/spin_00.jpg",
-      "size": 39043,
-      "sha256": "c5e030c7fb955b1a7c921a80455ce5a04d88520c13a00c1a8437ec911ca0cbef"
+      "size": 39646,
+      "sha256": "9355adbd9155f569f763a2456944787e3ff70f4af25c2936fc176ece7d0e00b5"
      },
      {
       "path": "models/rb22/preview/spin_01.jpg",
-      "size": 41234,
-      "sha256": "1656a5d14b9c2a4fda4ee8c64732b4298a7ba5a49db344e37d632b67f26dc074"
+      "size": 41901,
+      "sha256": "9a32f35091447289075e05d9f779bda3819de48882f1758c3a2acfb15442b862"
      },
      {
       "path": "models/rb22/preview/spin_02.jpg",
-      "size": 42433,
-      "sha256": "faca6d5e07a8d7966555853351cae983fb298e5303297f0540cf2f3e4abc699d"
+      "size": 43015,
+      "sha256": "bd973619a81c78c006e30adcd16bca610289df20f5dd09c0c10478a37a25e2ee"
      },
      {
       "path": "models/rb22/preview/spin_03.jpg",
-      "size": 43365,
-      "sha256": "e0ad6fee4d539d0de0ac223ec33d176bff87a6b86a90c2178fd57b0ed1b325c4"
+      "size": 44046,
+      "sha256": "0c5669ed9cc519f0db6216eb5e410adc22d1cc6ee7cedbe0e92f0c6b21c416cc"
      },
      {
       "path": "models/rb22/preview/spin_04.jpg",
-      "size": 43885,
-      "sha256": "121be01ce7ca2d79ac84768da6503643bebe8c7ee50c450041f48c5a25d650ac"
+      "size": 44423,
+      "sha256": "8b5c38ca976d2fa61191e88826503446d76f014bc53f57d2b943a90a558eaac2"
      },
      {
       "path": "models/rb22/preview/spin_05.jpg",
-      "size": 44124,
-      "sha256": "20d713a2767d58a76eeff68d3ad1b59eeba43e18d4a7e3690c437aaa11dc599b"
+      "size": 44884,
+      "sha256": "e1da155640e0017bbd1ad2062b3a0574ccbc69060ace462bed5553522f06a2be"
      },
      {
       "path": "models/rb22/preview/spin_06.jpg",
-      "size": 44332,
-      "sha256": "ff6fcf49a0fbc8e62803e684764c7ca5fc416ae22a69eaee8989fd0e2cb57afc"
+      "size": 45270,
+      "sha256": "f8d0d1f64e02774894463c436e27167192be450b7b37eb8f34b32d14898e3035"
      },
      {
       "path": "models/rb22/preview/spin_07.jpg",
-      "size": 43733,
-      "sha256": "0e13dede455455e60ef2808a6cbf654b2223e905291bfc6eebbc061b61f09e30"
+      "size": 44774,
+      "sha256": "e7403e60dcc0167292a668fbe2f0e8e4340c4d71fc6581969d66fc755f953677"
      },
      {
       "path": "models/rb22/preview/spin_08.jpg",
-      "size": 43506,
-      "sha256": "7b609d64dbf50fc61d1a5caa63c5918c88cdbf62899714849bb8aab89d36af17"
+      "size": 44507,
+      "sha256": "3541181a192e58377205090dd61c420d4de84f6cc9dfc9952d8fcdb5032e0e4e"
      },
      {
       "path": "models/rb22/preview/spin_09.jpg",
-      "size": 41950,
-      "sha256": "27b397e4b80c22fba2bf282bfdd7288ce811fc75834a5545eb60e0b0e1e962a9"
+      "size": 42980,
+      "sha256": "14b12468b4ab3aaac056d2607e5df38965ad21936e0c6401a89dd3005612331a"
      },
      {
       "path": "models/rb22/preview/spin_10.jpg",
-      "size": 40310,
-      "sha256": "60d5b79c9c6bb3a22ff40a33672a2176e43b48110c8d9de849951925a7278f3e"
+      "size": 41111,
+      "sha256": "0006b654c8c1b25d9e02d6ae041e21128233ed9c80a1a3dfc6d04f788d466c29"
      },
      {
       "path": "models/rb22/preview/spin_11.jpg",
-      "size": 38139,
-      "sha256": "d950bbed3e9031516b3223c62deaf79e0eb1bf217d6fb33b1549e800e487108c"
+      "size": 38829,
+      "sha256": "e258dea270b954def553a49883a1038535528a7f13a7739cbe4b16fe7cf6bb1b"
      },
      {
       "path": "models/rb22/preview/spin_12.jpg",
-      "size": 34792,
-      "sha256": "98c97a880a1d52acfcd615e9e0da8060818f8ca86b2f7192579ed0368272317b"
+      "size": 35172,
+      "sha256": "957cc7e14f78f802275d699790c2738dedaff79c6c2af42d9a339835384a42ff"
      },
      {
       "path": "models/rb22/preview/spin_13.jpg",
-      "size": 31265,
-      "sha256": "d7818019262216d6418e93ad5380976c648e9d98d3371fc68bcafb6154849125"
+      "size": 31461,
+      "sha256": "4cf9a1ea960f0f7fe71d0a7b203d7f372ea7c92c18bd3997eca4fd8d0decb067"
      },
      {
       "path": "models/rb22/preview/spin_14.jpg",
-      "size": 28175,
-      "sha256": "688c30ab3ff33dc7fc5b8caa45cdaf9c2f4b19e6046b850bbd7fd412dbd2024f"
+      "size": 28256,
+      "sha256": "0182cf58b6168180d81b961c84a8b5f52b30db8034b06c78acde18d90094062d"
      },
      {
       "path": "models/rb22/preview/spin_15.jpg",
-      "size": 27700,
-      "sha256": "cb7df55aaa41b719d659dc92d6f6aadc0d43a53f3f7863464699d9685178f805"
+      "size": 27766,
+      "sha256": "c9874b59b41d80f6293cf840c952ce5382c4b0fe256f9c6de9fb09d52ca49cf9"
      },
      {
       "path": "models/rb22/preview/spin_16.jpg",
-      "size": 30961,
-      "sha256": "e47dedd949c7857d44673e3e97b21b883457e07d89e9f1b4ff20154cbb8b33de"
+      "size": 30948,
+      "sha256": "fbcd8ce2606e43cdb5e37925ab1c13d85ec8fd91a755c5a63e8b14817b8427f8"
      },
      {
       "path": "models/rb22/preview/spin_17.jpg",
-      "size": 32875,
-      "sha256": "3df3389a1bfd2ab62c6b1877b90599a9d2247e303c972126a54fe20d047cd873"
+      "size": 33117,
+      "sha256": "c82ca68373dcf651d44948d8c21c41f20953c8fd521cb9ad1cfd55cc5c8c504c"
      },
      {
       "path": "models/rb22/preview/spin_18.jpg",
-      "size": 35297,
-      "sha256": "d38105b74c4f0ac0bb3cf39a461da6658870c20c4ec16b478399667895f534f7"
+      "size": 35885,
+      "sha256": "ff319bb9ee96779f26741fb15ba238423f632d762296c909743ff16e47a2ce6a"
      },
      {
       "path": "models/rb22/preview/spin_19.jpg",
-      "size": 37656,
-      "sha256": "93759fa2844155cc2b072d766b1b9e3a67453d234e7a6f73ac7f0a7f4b45bce1"
+      "size": 38313,
+      "sha256": "962d57eecb7b07d848e8f525258a64cb29673bcef9c7425827cc4ba99c27747d"
      },
      {
       "path": "models/rb22/preview/spin_20.jpg",
-      "size": 39750,
-      "sha256": "2729f46fe177ff90db01f29924bbfce7123ddd232132b2aa30894dd0843044d9"
+      "size": 40336,
+      "sha256": "8a990739e5d01ff14abfce9cdfa1f15afdd3c9ed44fcf27141caf2493867450c"
      },
      {
       "path": "models/rb22/preview/spin_21.jpg",
-      "size": 41893,
-      "sha256": "dc88dc3e7cf60341cf32ddb9a997a8ca2416015fe253e64b2632ed0e4e460ee8"
+      "size": 42296,
+      "sha256": "ba3009f59ed236cb6a563a1f577d1b8c0f36cec2f49fe12595ea20b5741d3789"
      },
      {
       "path": "models/rb22/preview/spin_22.jpg",
-      "size": 42962,
-      "sha256": "b9141b200dc319017349515b5e2d25ff2b2121982c27e9cb871e0ddeab2147b9"
+      "size": 43463,
+      "sha256": "d612b3678d7dc03ad008c7282731b5d883c53c3afd213e7caf3a1df87c6145db"
      },
      {
       "path": "models/rb22/preview/spin_23.jpg",
-      "size": 44046,
-      "sha256": "99752b792aef7a12741b3366668240354912992119867d2f3cebcabcc8193969"
+      "size": 44448,
+      "sha256": "dae0cfdc4b86b9c7a5825347bfed665afa05c4d7b2c4ec9f57b443c1dbcd5b50"
      },
      {
       "path": "models/rb22/preview/spin_24.jpg",
-      "size": 45333,
-      "sha256": "b5f7bb398905edc003de6493e8591f294e218075d6e6c99342fa1dab2ff1b179"
+      "size": 45522,
+      "sha256": "cca8ea43140a677e8a83303e3ff49a6629148222b79e4a75521e75450615cd4f"
      },
      {
       "path": "models/rb22/preview/spin_25.jpg",
-      "size": 45412,
-      "sha256": "a79636ccb9343f5b9b01ec44e53a9dc8a2b15160c144272ddad1d48614b5fc2d"
+      "size": 45858,
+      "sha256": "ab303ab61809ad22c07cd4902477ef07ba215a94b82852d89f03b509420d8025"
      },
      {
       "path": "models/rb22/preview/spin_26.jpg",
-      "size": 44919,
-      "sha256": "2d75f5a07d4b7a2d96e5dbec361f5c86a4c8d17aa7b1c0097fc3081c95c8de1d"
+      "size": 45058,
+      "sha256": "3f5aea561c596fe584c41f72f48e1816ec8ba666331f4647f054ef86d6bdc784"
      },
      {
       "path": "models/rb22/preview/spin_27.jpg",
-      "size": 44174,
-      "sha256": "6bc2a09e4518c18fb1ba7a523d9732b00beacee321ec833dfe7e4c2a2d52da9f"
+      "size": 44462,
+      "sha256": "07c90ddd4113a09a07dcff063c0a83174f8ff56edcf842073435eab0f4488d02"
      },
      {
       "path": "models/rb22/preview/spin_28.jpg",
-      "size": 43036,
-      "sha256": "1a149c6fba7b834eede7b4fa0aa98c1b4e0a0b6e95a97fbb853b3478ffeb4cde"
+      "size": 43276,
+      "sha256": "bb336d534f6da67a1e751279e91ac717de37d01f5030a2f010ae7d5fc1457b98"
      },
      {
       "path": "models/rb22/preview/spin_29.jpg",
-      "size": 41634,
-      "sha256": "d5599d86b2def00eb906f110aa29454873503b93ef4fe2880909dd5bca17fde0"
+      "size": 42059,
+      "sha256": "26e489d859068adb0a97ae9c12ef8416cfaa5518422059e43ce28de7144ea70f"
      },
      {
       "path": "models/rb22/preview/spin_30.jpg",
-      "size": 39862,
-      "sha256": "b500d417a7d037e9682cef482bbd62022a2fbd5423f5e610426b4c123288dc5b"
+      "size": 40030,
+      "sha256": "0aaad860c7ba069862c7b475de192421ca110d7b5cb183c137df0b33ee55f3d5"
      },
      {
       "path": "models/rb22/preview/spin_31.jpg",
-      "size": 36035,
-      "sha256": "4cdf8369b57bb2fc8c50b208f34d03c4458f8647995cbcf8547b20f5e5fd5f48"
+      "size": 36310,
+      "sha256": "24dc4ae22f642aab232721ea23d2da06b8c5b650b299034db5bf5a8843c0aef4"
      },
      {
       "path": "models/rb22/preview/spin_32.jpg",
-      "size": 31502,
-      "sha256": "f2fb66e3fd268c5564e8acc39d1604158702e38e79c75517b5a69bccee428562"
+      "size": 31777,
+      "sha256": "4881cfb8eacc18f543cf56891e2ce32a371b30f772938e3b254e97926f620f38"
      },
      {
       "path": "models/rb22/preview/spin_33.jpg",
-      "size": 30844,
-      "sha256": "8aefe8a8f9af21af813b2239fa8abd2a4e5c36054c0209d2bf2f3e6d38c5303d"
+      "size": 31156,
+      "sha256": "ea36ed4ced1d5cd56c83820617a21c7ea38e5b9b84a1e79641f3ba3dd0af754d"
      },
      {
       "path": "models/rb22/preview/spin_34.jpg",
       "size": 33496,
-      "sha256": "6122854612816d7881aba5b29453a8dbd5881a203c9924bc5bb1163c77e8461a"
+      "sha256": "684433c68f8f01630192dce568e4ee67af098642ba5c787102cd2ea625e07ded"
      },
      {
       "path": "models/rb22/preview/spin_35.jpg",
-      "size": 36539,
-      "sha256": "196cb45b6834c49897bfd34ba50ddb77226fc2849d8b7c0f113177b5d2bf5c4d"
+      "size": 36639,
+      "sha256": "a5b7ed840a0e98307459b0ea1db146adb4777ee936b7e2a9bbc4c39a07df0a85"
      }
     ],
     "shots": [
      {
       "title": "大灯",
       "path": "models/rb22/preview/shot_lights.jpg",
-      "size": 40876,
-      "sha256": "7bb496b2de2cd871a50baef16fff9a6003f269291392e1c4fd7c3190286c5b9c"
+      "size": 41520,
+      "sha256": "a164bf4bc400593a7cfb8db5985fa89e1ece1c4db546d83b1e517b2e6958dd6f"
      },
      {
       "title": "刹车",
       "path": "models/rb22/preview/shot_brake.jpg",
-      "size": 35827,
-      "sha256": "1f0c4e55786bf00c05194647c981bd567e208af6d528e7b8c11edf655a5858f0"
+      "size": 36397,
+      "sha256": "856bd2841cf361987390c669a013327f43162570990a81c8bae29b2c5fef6e0b"
      },
      {
       "title": "转向",
       "path": "models/rb22/preview/shot_turn.jpg",
-      "size": 38248,
-      "sha256": "028e77ff398c1bde0ea33803a9c8f2f6103042ef443c87e3999a096d364f9fa3"
+      "size": 38938,
+      "sha256": "14b58acfe7818461dddf7968cec8924ba70ab3967a8881a585cc20b434f00739"
      },
      {
       "title": "倒车",
       "path": "models/rb22/preview/shot_reverse.jpg",
-      "size": 33700,
-      "sha256": "1d2eec65242bf3bf14ed12f6dc4b196acaa69f7b443fdf1653df33943025cd2c"
+      "size": 33815,
+      "sha256": "2118c835e22774a27e3a8a0f16b3fcaefe19f371eef548c43e3baa1e55f1285c"
      },
      {
       "title": "车门",
       "path": "models/rb22/preview/shot_doors.jpg",
-      "size": 40850,
-      "sha256": "c8b843fb8d2d80b049fc1f31bef528b693a3681cdb3eeab59d424d250ad05b7d"
+      "size": 41461,
+      "sha256": "cfb232265aff9e1f1966905a3c056fbe945f76c34dd8826ad62663f0a0559d72"
      },
      {
       "title": "前后翼",
       "path": "models/rb22/preview/shot_flaps.jpg",
-      "size": 35955,
-      "sha256": "d7504450363369acdffba0c705a67ab4ca57a7a7efabc8bce1d573158e1c8f14"
+      "size": 36857,
+      "sha256": "054701c7d6376af9adf0358f27bb3071726df1c9f911330365b817971bc9ac43"
      }
     ]
    },
-   "download_size": 6315797
+   "download_size": 6577838
   }
  ]
 }

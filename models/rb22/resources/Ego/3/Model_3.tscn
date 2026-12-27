@@ -107,18 +107,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0, -160 ) ]
 }
-tracks/1/type = "value"
-tracks/1/path = NodePath("Trunk_Bracket_Main_Spatial/Trunk_Spatial/Trunk:translation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PoolRealArray( 0, 0.4 ),
-"transitions": PoolRealArray( -1.8, 1 ),
-"update": 0,
-"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0.03400, 0 ) ]
-}
 
 [sub_resource type="Animation" id=10]
 length = 1.5
@@ -761,31 +749,31 @@ mesh = ExtResource( 208 )
 material/0 = ExtResource( 209 )
 
 [node name="Trunk_Spatial" type="Spatial" parent="Trunk_Bracket_Main_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.447, 0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.447, 0.933, 0 )
 
 [node name="Fog_Lights_Rear_Left_GLOBAL" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.933, 0 )
 visible = false
 mesh = ExtResource( 217 )
 material/0 = ExtResource( 218 )
 material/1 = ExtResource( 218 )
 
 [node name="Fog_Lights_Rear_Right_GLOBAL" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.933, 0 )
 visible = false
 mesh = ExtResource( 217 )
 material/0 = ExtResource( 218 )
 material/1 = ExtResource( 218 )
 
 [node name="Reverse_Lights_Left" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.933, 0 )
 visible = false
 mesh = ExtResource( 219 )
 material/0 = ExtResource( 203 )
 material/1 = ExtResource( 207 )
 
 [node name="Reverse_Lights_Right" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.447, -0.933, 0 )
 visible = false
 mesh = ExtResource( 220 )
 material/0 = ExtResource( 203 )
@@ -862,7 +850,7 @@ transform = Transform( 1, 0, 0, 0, 1, 1.88601e-28, 0, 1.88601e-28, 1, 0.251865, 
 shape = SubResource( 6 )
 
 [node name="Plate_Marker" type="Spatial" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.265644, -0.477207, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.265644, -0.519207, 0 )
 
 [node name="Plate_Marker_Dynamic_Collision_Area" type="Area" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial/Plate_Marker"]
 
@@ -1081,7 +1069,7 @@ script = ExtResource( 70 )
 marker_name = "frunk"
 
 [node name="TrunkMarker" type="Spatial" parent="Spatials"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.447, 0.891, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.447, 0.933, 0 )
 script = ExtResource( 70 )
 marker_name = "trunk"
 

@@ -1,6 +1,6 @@
 extends Spatial
 # The vehicle script instances this one scene in all four wheel sockets.
-# Real RB22: open bowl hub in front, louvred cover disc at the rear.
+# Front and rear hubs differ, as on the real car.
 func _ready():
 	var socket = get_parent()
 	if socket == null:
