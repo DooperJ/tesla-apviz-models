@@ -14,14 +14,18 @@
 ```text
 .
 ├── README.md
-└── resources/                       # 内部路径与 ap_visualization.zip 根目录一一对应（共 54 个文件）
-    ├── .import/                     # [新增 5 个] 预编译 S3TC 贴图（隐藏目录，合并时切勿遗漏）
-    └── Ego/
-        ├── 3/
-        │   └── Model_3.tscn         # [替换 1 个] 自车场景装配与动画定义
-        ├── Wheels/
-        │   └── Wheel_Pinwheel.tscn  # [替换 1 个] 车轮场景定义
-        └── F1/                      # [新增 47 个] F1 网格、材质、刹车、脚本与贴图 .import 描述
+├── apviz.json                       # 模型清单（名称、版本、适用范围、文件校验值），供车机应用读取
+└── models/
+    └── rb22/
+        ├── preview/                 # 预览图
+        └── resources/               # 内部路径与 ap_visualization.zip 根目录一一对应（共 54 个文件）
+            ├── .import/             # [新增 5 个] 预编译 S3TC 贴图（隐藏目录，合并时切勿遗漏）
+            └── Ego/
+                ├── 3/
+                │   └── Model_3.tscn         # [替换 1 个] 自车场景装配与动画定义
+                ├── Wheels/
+                │   └── Wheel_Pinwheel.tscn  # [替换 1 个] 车轮场景定义
+                └── F1/                      # [新增 47 个] F1 网格、材质、刹车、脚本与贴图 .import 描述
 ```
 
 - 总计 **54 个文件**：替换原包 2 个文件，新增 52 个文件，其余原包文件全部保持不变。
@@ -85,9 +89,9 @@
 
 从车机复制原版 `/usr/tesla/UI/assets/ap_visualization.zip` 到电脑本地，并记录其 `sha256sum` 校验值（建议顺手保留一份原包备份）。
 
-### 2. 将 `resources/` 合并进原版 `ap_visualization.zip`
+### 2. 将 `models/rb22/resources/` 合并进原版 `ap_visualization.zip`
 
-在电脑上基于原版 `ap_visualization.zip` 副本生成新包（例如 `ap_visualization_rb22.zip`），将本仓库 `resources/` 下的所有文件写入 zip 根目录：
+在电脑上基于原版 `ap_visualization.zip` 副本生成新包（例如 `ap_visualization_rb22.zip`），将本仓库 `models/rb22/resources/` 下的所有文件写入 zip 根目录：
 
 - **覆盖** zip 内已有的 2 个文件：
   - `Ego/3/Model_3.tscn`
@@ -98,7 +102,7 @@
 - **保持原样**：原包中其余所有文件与目录不要改动。
 
 合并时请注意以下 3 个关键细节：
-1. **不要遗漏隐藏目录 `resources/.import/`**（在 Shell 中使用通配符 `*` 容易漏掉点号开头的目录，建议用 Python `zipfile` 或 `zip -r` 从 `resources/` 目录内部打包合并）。
+1. **不要遗漏隐藏目录 `models/rb22/resources/.import/`**（在 Shell 中使用通配符 `*` 容易漏掉点号开头的目录，建议用 Python `zipfile` 或 `zip -r` 从 `models/rb22/resources/` 目录内部打包合并）。
 2. **不要在 zip 根目录多套一层 `resources/`**——新 zip 的根目录应直接包含 `.import/`、`Ego/` 等路径。
 3. 合并完成后，校验新 zip 完整性（如 `unzip -t` 或 Python `ZipFile.testzip()` 无错误），并确认总条目数比原包正好增加 **52** 个。
 
