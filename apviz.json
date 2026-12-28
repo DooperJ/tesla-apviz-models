@@ -13,7 +13,8 @@
      "MODEL_3"
     ],
     "base_sha256": [
-     "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce"
+     "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce",
+     "a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7"
     ]
    },
    "root": "models/rb22/resources",
@@ -731,7 +732,8 @@
      "MODEL_3"
     ],
     "base_sha256": [
-     "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce"
+     "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce",
+     "a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7"
     ]
    },
    "root": "models/sf26/resources",

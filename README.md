@@ -107,9 +107,10 @@
 - **车型**：Tesla Model 3（`load_ego:MODEL_3`，加载 `res://Ego/3/Model_3.tscn`）。
 - **轮毂配置**：不限。不管车辆配置的是哪种轮毂，都显示 F1 车轮。
 - **车机引擎**：Godot **3.2.2** 运行时的 `ap_visualization.zip`。
-  - 已验证基准原包 SHA-256：`de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce`
-  - 固件 `2025.45.32.1`（`a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7`）：已在电脑上用该版本的原包渲染核对灯光、开门和车轮，还没有上车测试。
-  - 其他固件版本：[车辆模型](https://github.com/DooperJ/MCU2-Model-Manager)应用会检查需要的原厂文件是否齐全，并提醒没有测试过。手动安装前请务必先做好备份。
+  - 已测试的 Model 3 固件及其原包 SHA-256：
+    - `2026.26.200.11`：`de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce`
+    - `2025.45.32.1`：`a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7`
+  - 其他固件版本：[车辆模型](https://github.com/DooperJ/MCU2-Model-Manager)应用会检查需要的原厂文件是否齐全，并在切换前提醒。手动安装前请务必先做好备份。
 - **权限**：需自行具备车机 root SSH 权限（能读写 `/home`、执行 `mount --bind` 及 `sv restart apviz`）。
 
 ---
