@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=2]
+[gd_scene load_steps=72 format=2]
 
 [ext_resource path="res://Ego/3/Objects/Headlights_Projections.obj" type="ArrayMesh" id=22]
 [ext_resource path="res://Ego/3/Objects/Stoplights_Projections.obj" type="ArrayMesh" id=39]
@@ -48,8 +48,9 @@
 [ext_resource path="res://Ego/F1/Meshes/F1_Tail.mesh" type="ArrayMesh" id=230]
 [ext_resource path="res://Ego/F1/Meshes/F1_Turn_rear_L.mesh" type="ArrayMesh" id=231]
 [ext_resource path="res://Ego/F1/Meshes/F1_Turn_rear_R.mesh" type="ArrayMesh" id=232]
-[ext_resource path="res://Ego/F1/F1_Brakes_F.tscn" type="PackedScene" id=233]
-[ext_resource path="res://Ego/F1/F1_Brakes_R.tscn" type="PackedScene" id=234]
+[ext_resource path="res://Ego/F1/F1_Lamps.gd" type="Script" id=233]
+[ext_resource path="res://Ego/F1/F1_Brakes_F.tscn" type="PackedScene" id=234]
+[ext_resource path="res://Ego/F1/F1_Brakes_R.tscn" type="PackedScene" id=235]
 
 [sub_resource type="BoxShape" id=3]
 extents = Vector3( 0.534, 0.04, 0.708 )
@@ -401,6 +402,7 @@ transform = Transform( -1.62921e-07, 0, 1, 0, 1, 0, -1, 0, -1.62921e-07, 0, 0, 0
 script = ExtResource( 58 )
 has_perf_brakes = true
 has_us_plate = true
+wheel_model_path_override = "res://Ego/F1/F1_Wheel.tscn"
 wheel_type = 3
 RHD = false
 skybox_enable = true
@@ -444,14 +446,14 @@ interior_rhd_path = NodePath("Interior_RHD")
 interior_lhd_path = NodePath("Interior")
 local_dir = "Ego/3"
 terrain_dir = "Ego/v2023/Poppyseed/Terrain"
-brakes_standard_front_left = ExtResource( 233 )
-brakes_standard_rear_left = ExtResource( 234 )
-brakes_standard_front_right = ExtResource( 233 )
-brakes_standard_rear_right = ExtResource( 234 )
-brakes_perf_front_left = ExtResource( 233 )
-brakes_perf_rear_left = ExtResource( 234 )
-brakes_perf_front_right = ExtResource( 233 )
-brakes_perf_rear_right = ExtResource( 234 )
+brakes_standard_front_left = ExtResource( 234 )
+brakes_standard_rear_left = ExtResource( 235 )
+brakes_standard_front_right = ExtResource( 234 )
+brakes_standard_rear_right = ExtResource( 235 )
+brakes_perf_front_left = ExtResource( 234 )
+brakes_perf_rear_left = ExtResource( 235 )
+brakes_perf_front_right = ExtResource( 234 )
+brakes_perf_rear_right = ExtResource( 235 )
 defrost_front_path = NodePath("Spatials/Defrost_Front")
 defrost_rear_path = NodePath("Spatials/Defrost_Rear")
 marker_locators_paths = [ NodePath("Chargeport_Marker"), NodePath("Hood_Spatial/Frunk_Marker"), NodePath("Trunk_Bracket_Main_Spatial/Trunk_Spatial/Trunk_Marker"), NodePath("Lock_Marker"), NodePath("Trunk_Bracket_Main_Spatial/Trunk_Spatial/Plate_Marker") ]
@@ -494,6 +496,8 @@ charge_cap_global_path = NodePath("Charge_Cap_Spatial/Charge_Cap_GLOBAL")
 fog_lights_cover_path = NodePath("Foglights_Cover")
 vehicle_scale = 1.0
 charger_scene_origin_path = NodePath("Spatials/F1_ChargerOrigin")
+fog_rear_lights_global_path = NodePath("Trunk_Bracket_Main_Spatial/Trunk_Spatial/Fog_Lights_Rear_Left_GLOBAL")
+reverse_lights_global_path = NodePath("Trunk_Bracket_Main_Spatial/Trunk_Spatial/F1_Reverse_GLOBAL")
 
 [node name="Body" type="Spatial" parent="."]
 
@@ -775,6 +779,20 @@ material/1 = ExtResource( 207 )
 [node name="Reverse_Lights_Right" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.442, -0.883, 0 )
 visible = false
+mesh = ExtResource( 220 )
+material/0 = ExtResource( 203 )
+material/1 = ExtResource( 207 )
+
+[node name="F1_Reverse_GLOBAL" type="Spatial" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.442, -0.883, 0 )
+visible = false
+
+[node name="a" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial/F1_Reverse_GLOBAL"]
+mesh = ExtResource( 219 )
+material/0 = ExtResource( 203 )
+material/1 = ExtResource( 207 )
+
+[node name="b" type="MeshInstance" parent="Trunk_Bracket_Main_Spatial/Trunk_Spatial/F1_Reverse_GLOBAL"]
 mesh = ExtResource( 220 )
 material/0 = ExtResource( 203 )
 material/1 = ExtResource( 207 )
@@ -1198,3 +1216,6 @@ visible = false
 mesh = ExtResource( 232 )
 material/0 = ExtResource( 203 )
 material/1 = ExtResource( 207 )
+
+[node name="F1_Lamps" type="Node" parent="."]
+script = ExtResource( 233 )

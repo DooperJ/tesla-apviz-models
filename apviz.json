@@ -4,16 +4,13 @@
   {
    "id": "rb22",
    "name": "F1 RB22",
-   "version": "1.2",
+   "version": "1.3",
    "author": "DooperJ",
    "description": "1:1 比例的 2026 红牛 RB22（维斯塔潘 #3）。灯光、转向和刹车与实车同步；开门时车轮向外拔出，开前后备箱时前后翼会动作，充电时显示充电线。",
-   "changes": "按实车重做光环和座舱边沿；尾翼改为中央立柱结构，开后备箱时翼片翻到端板上方；补充涂装与车身细节。",
+   "changes": "不管车辆配置的是哪种轮毂，都显示 F1 车轮；灯光兼容 2025.45 固件。外观没有变化。",
    "requires": {
     "cars": [
      "MODEL_3"
-    ],
-    "wheels": [
-     "PINWHEEL_18"
     ],
     "base_sha256": [
      "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce"
@@ -52,8 +49,8 @@
     },
     {
      "path": "Ego/3/Model_3.tscn",
-     "size": 48803,
-     "sha256": "9904b6e623494a929371ce27a762ee5558a2ecd8a57bea04fed2be6573c2d2ea"
+     "size": 49787,
+     "sha256": "53df597d294ba3292b34001a7f596f0ed7d6a6c088ade5dce9ab0fab579c6500"
     },
     {
      "path": "Ego/F1/F1_Brakes_F.tscn",
@@ -86,6 +83,11 @@
      "sha256": "3a83817fab16443aa640ac69ed2a504a4087e294fd3e56f4f71f11a613261f09"
     },
     {
+     "path": "Ego/F1/F1_Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
      "path": "Ego/F1/F1_Livery.material",
      "size": 800,
      "sha256": "3e72817e9cdd9dc8d05d062a745378fea09a53f4bd039ab1ed3d95c3c3f5ec03"
@@ -109,6 +111,11 @@
      "path": "Ego/F1/F1_Wheel.gd",
      "size": 320,
      "sha256": "412ebe34f1374e6841cbe3e31b633e98bb94d3c7f38ad964bc2f738c66134065"
+    },
+    {
+     "path": "Ego/F1/F1_Wheel.tscn",
+     "size": 885,
+     "sha256": "992079b90fab0559380cee4eb09213a047a9aa68624589ec872b7091a00fabf2"
     },
     {
      "path": "Ego/F1/F1_Wheels.material",
@@ -289,11 +296,6 @@
      "path": "Ego/F1/Textures/F1_Wheel_BC.png.import",
      "size": 726,
      "sha256": "f5c5477fb24d81d2633774394a8297c86297a69fee13201c8f7a4ab0a3ba31b4"
-    },
-    {
-     "path": "Ego/Wheels/Wheel_Pinwheel.tscn",
-     "size": 894,
-     "sha256": "c7e8ae2319d64408ae7582d7384fe204798847040cc37fca2fae8833163976be"
     }
    ],
    "preview": {
@@ -698,21 +700,35 @@
      }
     ]
    },
-   "download_size": 7868458
+   "download_size": 7868990,
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ]
   },
   {
    "id": "sf26",
    "name": "F1 SF-26",
-   "version": "1.0",
+   "version": "1.1",
    "author": "DooperJ",
    "description": "1:1 比例的 2026 法拉利 SF-26（汉密尔顿 #44）。灯光、转向和刹车与实车同步；开门时车轮向外拔出，开前后备箱时前后翼会动作，充电时显示充电线。",
-   "changes": "首个版本。",
+   "changes": "不管车辆配置的是哪种轮毂，都显示 F1 车轮；灯光兼容 2025.45 固件。外观没有变化。",
    "requires": {
     "cars": [
      "MODEL_3"
-    ],
-    "wheels": [
-     "PINWHEEL_18"
     ],
     "base_sha256": [
      "de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce"
@@ -751,8 +767,8 @@
     },
     {
      "path": "Ego/3/Model_3.tscn",
-     "size": 48803,
-     "sha256": "20bbb1e8f4af262e9598dbb4ca58b285c674b807ace85457515c56362f541b41"
+     "size": 49787,
+     "sha256": "4dee9fb3b943c7971f4a94b49e138c0472c8e1bf3b66808b47eeddd09e50bac4"
     },
     {
      "path": "Ego/F1/F1_Brakes_F.tscn",
@@ -785,6 +801,11 @@
      "sha256": "3a83817fab16443aa640ac69ed2a504a4087e294fd3e56f4f71f11a613261f09"
     },
     {
+     "path": "Ego/F1/F1_Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
      "path": "Ego/F1/F1_Livery.material",
      "size": 800,
      "sha256": "3e72817e9cdd9dc8d05d062a745378fea09a53f4bd039ab1ed3d95c3c3f5ec03"
@@ -808,6 +829,11 @@
      "path": "Ego/F1/F1_Wheel.gd",
      "size": 320,
      "sha256": "412ebe34f1374e6841cbe3e31b633e98bb94d3c7f38ad964bc2f738c66134065"
+    },
+    {
+     "path": "Ego/F1/F1_Wheel.tscn",
+     "size": 885,
+     "sha256": "992079b90fab0559380cee4eb09213a047a9aa68624589ec872b7091a00fabf2"
     },
     {
      "path": "Ego/F1/F1_Wheels.material",
@@ -988,11 +1014,6 @@
      "path": "Ego/F1/Textures/F1_Wheel_BC.png.import",
      "size": 726,
      "sha256": "f5c5477fb24d81d2633774394a8297c86297a69fee13201c8f7a4ab0a3ba31b4"
-    },
-    {
-     "path": "Ego/Wheels/Wheel_Pinwheel.tscn",
-     "size": 894,
-     "sha256": "c7e8ae2319d64408ae7582d7384fe204798847040cc37fca2fae8833163976be"
     }
    ],
    "preview": {
@@ -1397,7 +1418,24 @@
      }
     ]
    },
-   "download_size": 4664076
+   "download_size": 4664608,
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ]
   }
  ]
 }

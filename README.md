@@ -3,12 +3,15 @@
 > [!IMPORTANT]
 > **仅适用于 Intel Atom（MCU2）车机的 Tesla Model 3**（不适用于 AMD Ryzen / MCU3 车机及其他车型）。
 
+> [!TIP]
+> 配套的车机应用：[**MCU2-Model-Manager（车辆模型）**](https://github.com/DooperJ/MCU2-Model-Manager)，可以在车上直接预览、下载和切换这里的模型。
+
 将 Tesla Model 3（Intel Atom 车机）Autopilot 可视化界面中的自车模型替换为其他车辆。目前有两款 1:1 比例的 2026 规则 F1 赛车，**同一时间只能使用其中一款**：
 
 | 编号 | 模型 | 版本 | 车手 |
 | --- | --- | --- | --- |
-| `rb22` | Red Bull RB22 | v1.2 | 维斯塔潘 #3 |
-| `sf26` | Ferrari SF-26 | v1.0 | 汉密尔顿 #44 |
+| `rb22` | Red Bull RB22 | v1.3 | 维斯塔潘 #3 |
+| `sf26` | Ferrari SF-26 | v1.1 | 汉密尔顿 #44 |
 
 | RB22 | SF-26 |
 | --- | --- |
@@ -29,22 +32,23 @@
 └── models/
     ├── rb22/                        # Red Bull RB22
     │   ├── preview/                 # 预览图
-    │   └── resources/               # 内部路径与 ap_visualization.zip 根目录一一对应（共 54 个文件）
+    │   └── resources/               # 内部路径与 ap_visualization.zip 根目录一一对应（共 55 个文件）
     │       ├── .import/             # [新增 5 个] 预编译 S3TC 贴图（隐藏目录，合并时切勿遗漏）
     │       └── Ego/
     │           ├── 3/Model_3.tscn                # [替换] 自车场景装配与动画定义
-    │           ├── Wheels/Wheel_Pinwheel.tscn    # [替换] 车轮场景定义
-    │           └── F1/                           # [新增 47 个] 网格、材质、刹车、脚本与贴图 .import 描述
-    └── sf26/                        # Ferrari SF-26，结构与 rb22 相同（共 54 个文件）
+    │           └── F1/                           # [新增 49 个] 车轮、网格、材质、刹车、脚本与贴图 .import 描述
+    └── sf26/                        # Ferrari SF-26，结构与 rb22 相同（共 55 个文件）
 ```
 
-- 每款模型 **54 个文件**：替换原包 2 个文件，新增 52 个文件，其余原包文件全部保持不变。
+- 每款模型 **55 个文件**：替换原包 1 个文件，新增 54 个文件，其余原包文件全部保持不变。
 
 ---
 
 ## 用车机应用切换
 
-本仓库的格式供“车辆模型”车机应用使用：在车上预览、下载和切换模型，不用手动合并文件。该应用还在测试，尚未公开；目前请按下文手动安装。
+推荐使用 [**MCU2-Model-Manager（车辆模型）**](https://github.com/DooperJ/MCU2-Model-Manager)：在车机屏幕上预览、下载和切换模型，不用手动合并文件，显示不正常时自动换回原厂模型。它默认订阅本仓库，安装方法见[它的说明](https://github.com/DooperJ/MCU2-Model-Manager#安装)。
+
+不想装应用，也可以按下文手动安装。
 
 想做自己的模型仓库，按 [仓库格式](docs/format.md) 整理即可被应用订阅。
 
@@ -101,10 +105,11 @@
 
 - **车机硬件**：**仅限 Intel Atom（MCU2）车机**，不适用于 AMD Ryzen（MCU3）车机。
 - **车型**：Tesla Model 3（`load_ego:MODEL_3`，加载 `res://Ego/3/Model_3.tscn`）。
-- **轮毂配置**：`PINWHEEL_18`（加载 `res://Ego/Wheels/Wheel_Pinwheel.tscn`；其它轮毂配置未覆盖，需自行参考替换对应 `.tscn`）。
+- **轮毂配置**：不限。不管车辆配置的是哪种轮毂，都显示 F1 车轮。
 - **车机引擎**：Godot **3.2.2** 运行时的 `ap_visualization.zip`。
   - 已验证基准原包 SHA-256：`de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce`
-  - 若你的车机固件版本不同（原包 SHA-256 不一致），只要场景路径与 Godot 3.2.2 格式兼容通常也可工作，但请务必先做好备份再测试。
+  - 固件 `2025.45.32.1`（`a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7`）：已在电脑上用该版本的原包渲染核对灯光、开门和车轮，还没有上车测试。
+  - 其他固件版本：[车辆模型](https://github.com/DooperJ/MCU2-Model-Manager)应用会检查需要的原厂文件是否齐全，并提醒没有测试过。手动安装前请务必先做好备份。
 - **权限**：需自行具备车机 root SSH 权限（能读写 `/home`、执行 `mount --bind` 及 `sv restart apviz`）。
 
 ---
@@ -126,16 +131,15 @@
 
 - **覆盖** zip 内已有的 2 个文件：
   - `Ego/3/Model_3.tscn`
-  - `Ego/Wheels/Wheel_Pinwheel.tscn`
-- **新增** zip 内缺失的 52 个文件：
+- **新增** zip 内缺失的 54 个文件：
   - `.import/F1_*.stex`（5 个）
-  - `Ego/F1/**`（47 个）
+  - `Ego/F1/**`（49 个）
 - **保持原样**：原包中其余所有文件与目录不要改动。
 
 合并时请注意以下 3 个关键细节：
 1. **不要遗漏隐藏目录 `models/rb22/resources/.import/`**（在 Shell 中使用通配符 `*` 容易漏掉点号开头的目录，建议用 Python `zipfile` 或 `zip -r` 从 `models/rb22/resources/` 目录内部打包合并）。
 2. **不要在 zip 根目录多套一层 `resources/`**——新 zip 的根目录应直接包含 `.import/`、`Ego/` 等路径。
-3. 合并完成后，校验新 zip 完整性（如 `unzip -t` 或 Python `ZipFile.testzip()` 无错误），并确认总条目数比原包正好增加 **52** 个。
+3. 合并完成后，校验新 zip 完整性（如 `unzip -t` 或 Python `ZipFile.testzip()` 无错误），并确认总条目数比原包正好增加 **54** 个。
 
 ### 3. 上传并 `mount --bind` 生效
 

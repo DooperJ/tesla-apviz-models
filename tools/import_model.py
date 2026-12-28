@@ -34,6 +34,8 @@ changed = sorted(n for n, v in now.items() if old.get(n) != v and not n.endswith
 bad = [n for n in changed if not n.startswith(('Ego/', '.import/')) or '..' in n.split('/')]
 if gone or bad or not changed:
     sys.exit(f'not possible: files missing {gone[:5]}, files outside Ego/ and .import/ {bad[:5]}, {len(changed)} changed')
+if not any(n in old for n in changed):
+    sys.exit('not possible: nothing of the car\'s own is replaced, so the model would never be shown')
 root = os.path.join(repo, home, 'resources')
 shutil.rmtree(root, ignore_errors=True)
 for n in changed:

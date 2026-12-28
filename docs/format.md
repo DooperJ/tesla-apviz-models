@@ -1,6 +1,6 @@
 # 模型仓库格式
 
-适用于给“车辆模型”车机应用订阅的仓库，GitHub 和 GitLab 都可以。本仓库就是一个例子。
+适用于给[车辆模型](https://github.com/DooperJ/MCU2-Model-Manager)车机应用订阅的仓库，GitHub 和 GitLab 都可以。本仓库就是一个例子。
 
 ## 目录
 
@@ -26,7 +26,7 @@ models/<id>/preview/          # spin_00…71.jpg 环绕图（每 5° 一张）�
  "description": "两句话以内：是什么车，有哪些动作。",
  "changes": "这一版改了什么，一句话。",
  "requires": {
-  "cars": ["MODEL_3"], "wheels": ["PINWHEEL_18"],
+  "cars": ["MODEL_3"],
   "base_sha256": ["de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce"]
  },
  "root": "models/sf26/resources", "pictures": "models/sf26/preview",
@@ -34,8 +34,14 @@ models/<id>/preview/          # spin_00…71.jpg 环绕图（每 5° 一张）�
 }
 ```
 
-- `base_sha256`：模型是基于哪些原厂包做的。应用只在车机的原厂包与其中一个相同时才允许使用。
-- `files`、`preview`、`download_size` 由工具填写，不要手改。
+- `base_sha256`：在哪些原厂包上**实车测试过**。车机的原厂包不在其中时仍可使用，但应用会标出“当前系统版本未测试”，并在切换前提醒。
+- `wheels`：可以不写。写了就只允许这些轮毂配置的车使用；更好的做法是让模型不受轮毂配置影响，见下文。
+- `files`、`needs`、`preview`、`download_size` 由工具填写，不要手改。`needs` 是模型用到的原厂文件；车机的原厂包里缺少任何一个，或模型没有替换任何原厂文件，应用就不允许使用。
+
+## 兼容不同固件和轮毂
+
+- **轮毂**：车辆脚本会按轮毂配置加载 `Ego/Wheels/` 里的场景。在 `Ego/3/Model_3.tscn` 的根节点上、`wheel_type` 之前写 `wheel_model_path_override = "res://…"`，就始终加载自己的车轮。转向和滚动作用在四个 `Wheel_*_Spatial` 节点上，不受影响。
+- **固件**：节点路径写错或缺少时，原厂脚本不会报错，只是对应的灯不亮。`2025.45` 与 `2026.26` 的差别：旧版的后雾灯和倒车灯各只有一个节点（`fog_rear_lights_global_path`、`reverse_lights_global_path`），尾灯和后转向灯没有单独的节点。本仓库的模型用 `Ego/F1/F1_Lamps.gd` 处理，在新版上它什么都不做。
 
 ## 导入一个成品包
 

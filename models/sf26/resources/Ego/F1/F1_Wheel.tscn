@@ -10,7 +10,7 @@
 [node name="Spatial" type="Spatial"]
 script = ExtResource( 6 )
 
-[node name="Wheel_Pinwheel" type="MeshInstance" parent="."]
+[node name="Wheel" type="MeshInstance" parent="."]
 mesh = ExtResource( 1 )
 material/0 = ExtResource( 2 )
 
