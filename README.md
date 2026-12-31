@@ -3,6 +3,8 @@
 > [!IMPORTANT]
 > **仅适用于 Intel Atom（MCU2）车机的 Tesla Model 3**（不适用于 AMD Ryzen / MCU3 车机及其他车型）。
 
+> 若为 Model Y（同为 Intel Atom / MCU2）：已有社区适配版，见分支 [`model-y`](https://github.com/torobucks/tesla-apviz-models/tree/model-y)，本仓库现有 Model 3 模型不受影响。
+
 > [!TIP]
 > 配套的车机应用：[**MCU2-Model-Manager（车辆模型）**](https://github.com/DooperJ/MCU2-Model-Manager)，可以在车上直接预览、下载和切换这里的模型。
 
