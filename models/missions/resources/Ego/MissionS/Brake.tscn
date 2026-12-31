@@ -1,0 +1,16 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Ego/MissionS/BrakeLF.mesh" type="ArrayMesh" id=1]
+[ext_resource path="res://Ego/MissionS/BrakeRF.mesh" type="ArrayMesh" id=2]
+[ext_resource path="res://Ego/MissionS/BrakeLR.mesh" type="ArrayMesh" id=3]
+[ext_resource path="res://Ego/MissionS/BrakeRR.mesh" type="ArrayMesh" id=4]
+[ext_resource path="res://Ego/MissionS/Socket.gd" type="Script" id=5]
+
+[node name="Spatial" type="Spatial"]
+
+[node name="Brake" type="MeshInstance" parent="."]
+script = ExtResource( 5 )
+lf = ExtResource( 1 )
+rf = ExtResource( 2 )
+lr = ExtResource( 3 )
+rr = ExtResource( 4 )
